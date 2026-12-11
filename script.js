@@ -1,8 +1,13 @@
-(() => {
+(async () => {
   "use strict";
 
   const content = window.WEDDING_CONTENT;
   if (!content) return;
+
+  const shuttleNotice = document.getElementById("shuttle-notice");
+  if (shuttleNotice?.open) {
+    await new Promise((resolve) => shuttleNotice.addEventListener("close", resolve, { once: true }));
+  }
 
   const parkingDialog = document.getElementById("parking-map-dialog");
   const parkingImage = document.getElementById("parking-map-image");
