@@ -29,6 +29,8 @@ window.WEDDING_CONTENT = {
     "소중한 분들을 모시고\n그 첫날을 맞이하고 싶습니다."
   ],
   venue: "아르베 웨딩",
+  shuttleBoarding: "선정릉역 1번 출구에서 50m 앞\n5~7분 간격 운행 및 웨딩홀 입구 하차",
+  shuttleAddress: "서울특별시 강남구 봉은사로 302",
   address: "서울 강남구 봉은사로 302",
   naverMapUrl: "https://naver.me/xsZ9NoRb",
   // Naver Cloud Maps 공개 Key ID. Web Dynamic Map 활성화 및 Web 서비스 URL 등록 필요.
@@ -70,6 +72,6 @@ window.WEDDING_CONTENT = {
     { side: "신부 측", label: "신부 어머니", bank: "농협은행", number: "421014-56-037167", holder: "전영숙" }
   ],
   // Use gallery photo 03 for both the envelope and the single opening photo.
-  openingPhotos: [window.GALLERY_IMAGES?.[2]].filter(Boolean),
-  galleryPhotos: window.GALLERY_IMAGES || []
+  get openingPhotos() { return [window.GALLERY_IMAGES?.[2]].filter(Boolean); },
+  get galleryPhotos() { return window.GALLERY_IMAGES || []; }
 };

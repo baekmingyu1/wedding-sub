@@ -19,7 +19,7 @@ await cp(join(root, "assets"), join(output, "assets"), {
   }
 });
 
-const assetNames = ["styles.css", "play-pause.css", "opening-images.js", "gallery-images.js", "content.js", "script.js"];
+const assetNames = ["styles.css", "play-pause.css", "opening-images.js", "gallery-images.js", "content.js", "shuttle-notice.js", "script.js"];
 const renamed = new Map();
 for (const name of assetNames) {
   const bytes = await readFile(join(root, name));

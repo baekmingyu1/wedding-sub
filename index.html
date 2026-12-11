@@ -21,14 +21,39 @@
   <!-- OPENING_PRELOAD_END -->
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Gowun+Dodum&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/fonts/cormorant-garamond-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=46">
+  <link rel="stylesheet" href="styles.css?v=47">
   <link rel="stylesheet" href="play-pause.css?v=67">
   <script src="opening-images.js" defer></script>
   <script src="gallery-images.js" defer></script>
-  <script src="content.js?v=43" defer></script>
-  <script src="script.js?v=83" defer></script>
+  <script src="content.js?v=44"></script>
+  <script src="script.js?v=84" defer></script>
 </head>
 <body>
+  <dialog class="shuttle-notice" id="shuttle-notice" aria-labelledby="shuttle-title">
+    <header class="shuttle-notice__header">
+      <h2 id="shuttle-title">셔틀버스 안내</h2>
+      <form method="dialog"><button class="shuttle-notice__action" autofocus>닫기</button></form>
+      <time id="shuttle-ceremony" class="shuttle-notice__when" hidden>예식 · <span></span> <strong></strong></time>
+    </header>
+    <div class="shuttle-notice__body">
+      <div class="directions__content">
+        <dl class="shuttle-notice__info">
+          <div><dt>셔틀 탑승</dt><dd id="shuttle-boarding"></dd></div>
+          <div><dt>예식장 주소</dt><dd id="shuttle-address"></dd></div>
+        </dl>
+        <nav id="shuttle-map-links" class="directions__links" aria-label="예식장 지도 바로가기" hidden>
+          <a data-map-url="naverMapUrl" class="button button--light" target="_blank" rel="noopener noreferrer" aria-label="네이버 지도에서 예식장 보기" hidden><img src="assets/map-icons/naver.png" width="24" height="24" alt=""><span>네이버</span></a>
+          <a data-map-url="kakaoMapUrl" class="button button--light" target="_blank" rel="noopener noreferrer" aria-label="카카오맵에서 예식장 보기" hidden><img src="assets/map-icons/kakao.png" width="24" height="24" alt=""><span>카카오맵</span></a>
+          <a data-map-url="googleMapUrl" class="button button--light" target="_blank" rel="noopener noreferrer" aria-label="구글 지도에서 예식장 보기" hidden><img src="assets/map-icons/google.png" width="24" height="24" alt=""><span>구글 지도</span></a>
+          <a data-map-url="tmapUrl" class="button button--light" target="_blank" rel="noopener noreferrer" aria-label="티맵에서 예식장 길안내" hidden><img src="assets/map-icons/tmap.png" width="24" height="24" alt=""><span>티맵</span></a>
+        </nav>
+        <a class="shuttle-notice__map" href="assets/location/shuttle-guide.webp" target="_blank" rel="noopener noreferrer" aria-label="셔틀 탑승 약도 원본 보기 (새 창)">
+          <img src="assets/location/shuttle-map.webp" width="900" height="746" loading="lazy" alt="선정릉역 1번 출구와 아르베 웨딩 위치 약도">
+        </a>
+      </div>
+    </div>
+  </dialog>
+  <script src="shuttle-notice.js?v=3"></script>
   <audio id="wedding-bgm" src="assets/audio/wedding-bgm-soft.m4a" preload="none" loop></audio>
   <button id="bgm-toggle" class="bgm-toggle" type="button" aria-label="배경음악 켜기" aria-pressed="false" title="배경음악 켜기" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H3v6h3l5 4Z"/><g class="bgm-toggle__sound"><path d="M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></g><path class="bgm-toggle__muted" d="m16 9 5 6m0-6-5 6"/></svg></button>
   <a class="skip-link" href="#invitation">본문으로 건너뛰기</a>
